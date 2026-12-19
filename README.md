@@ -195,3 +195,13 @@ Other helpers: `scripts/screenshot.mjs` (chunked full-page screenshots), `script
 - Mobile Lighthouse performance is below 90 on the home page, and lower with the intro splash on (see above). Turning the splash off and trimming home-page sections are the main remaining levers.
 - Privacy Policy and Terms describe how this website works; have them reviewed by counsel before relying on them.
 - The production domain, legal entity name and social profiles are placeholders in `src/data/site.ts` until confirmed.
+
+## Author
+
+Designed and engineered by **Umer Farooq**, full-stack software engineer.
+
+- Portfolio: <https://dev-umerfarooq.vercel.app>
+- GitHub: [@umerfarooq8743](https://github.com/umerfarooq8743)
+- LinkedIn: [umerfarooq-dev](https://www.linkedin.com/in/umerfarooq-dev)
+
+The credit comes from one source, `src/data/author.ts`, and is rendered into the footer, the About page, page metadata (`author`, `creator`), JSON-LD (`Person`) and `/humans.txt`. Change it there and every mention follows.
