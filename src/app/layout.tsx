@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Splash } from "@/components/layout/splash";
+import { authorMetadata } from "@/data/author";
 import { site } from "@/data/site";
 import { organizationJsonLd, softwareJsonLd, websiteJsonLd } from "@/lib/seo";
 import { buildThemeInitScript } from "@/lib/theme";
@@ -23,8 +24,7 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   keywords: [...site.keywords],
-  authors: [{ name: site.name }],
-  creator: site.name,
+  ...authorMetadata(),
   publisher: site.name,
   category: "Business software",
   alternates: { canonical: "/" },
