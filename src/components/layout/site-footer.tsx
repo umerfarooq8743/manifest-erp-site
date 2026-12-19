@@ -2,6 +2,7 @@ import Link from "next/link";
 import { configuredContactMethods } from "@/data/contact";
 import { footerNav } from "@/data/navigation";
 import { site } from "@/data/site";
+import { AuthorCredit } from "@/components/layout/author-credit";
 import { CurrentYear } from "@/components/ui/current-year";
 import { Icon } from "@/components/ui/icon";
 import { Logo } from "@/components/ui/logo";
@@ -66,11 +67,14 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-line pt-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © <CurrentYear /> {site.legalName}. All rights reserved.
-          </p>
-          <p className="max-w-xl text-xs leading-relaxed sm:text-right">
+        <div className="mt-14 flex flex-col gap-6 border-t border-line pt-8 text-sm text-muted lg:flex-row lg:items-center lg:justify-between">
+          <div className="space-y-3">
+            <p>
+              © <CurrentYear /> {site.legalName}. All rights reserved.
+            </p>
+            <AuthorCredit />
+          </div>
+          <p className="max-w-xl text-xs leading-relaxed lg:text-right">
             Product screens on this site are illustrative previews with fictional sample data.
           </p>
         </div>

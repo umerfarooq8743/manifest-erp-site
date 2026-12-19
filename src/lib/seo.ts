@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { authorPersonJsonLd } from "@/data/author";
 import { contact, hasEmail, hasPhone } from "@/data/contact";
 import type { Faq } from "@/types/content";
 import { absoluteUrl, site } from "@/data/site";
@@ -76,6 +77,7 @@ export function websiteJsonLd() {
     url: site.url,
     description: site.shortDescription,
     publisher: { "@id": absoluteUrl("/#organization") },
+    creator: authorPersonJsonLd(),
     inLanguage: "en",
   };
 }
@@ -92,6 +94,7 @@ export function softwareJsonLd() {
     description: site.description,
     url: site.url,
     publisher: { "@id": absoluteUrl("/#organization") },
+    author: { "@id": authorPersonJsonLd()["@id"] },
     featureList: [
       "Multi-company workspaces with isolated data",
       "ETA sheet with documents checklist",

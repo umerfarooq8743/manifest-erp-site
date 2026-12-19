@@ -15,6 +15,7 @@ import { Industries } from "@/components/sections/benefits-industries";
 import { TechStack } from "@/components/sections/tech-stack";
 import { Trust } from "@/components/sections/trust";
 import { CtaBand } from "@/components/sections/cta-band";
+import { AuthorSpotlight } from "@/components/layout/author-credit";
 
 export const metadata: Metadata = pageMetadata({
   title: "About Manifest ERP",
@@ -91,6 +92,7 @@ export default function AboutPage() {
       <Industries />
       <TechStack />
       <Trust />
+      <AuthorSpotlight />
       <CtaBand />
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])} />
     </>
