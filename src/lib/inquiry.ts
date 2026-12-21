@@ -7,7 +7,7 @@
  * with a pre-filled message that they review and send themselves.
  */
 
-export type InquiryType = "demo" | "general" | "product" | "partnership";
+export type InquiryType = "build" | "general" | "product" | "partnership";
 
 export interface Inquiry {
   type: InquiryType;
@@ -40,18 +40,18 @@ export interface InquiryDefinition {
 }
 
 export const INQUIRY_TYPES: Record<InquiryType, InquiryDefinition> = {
-  demo: {
-    type: "demo",
-    label: "Request a demo",
-    title: "See Manifest ERP on your own workflow",
+  build: {
+    type: "build",
+    label: "Get software like this",
+    title: "Software like Manifest ERP, for your business",
     description:
-      "Tell us a little about your business and we'll walk you through the modules that matter to you — from ETA tracking to billing and statements of account.",
-    intro: "I would like to request a product demonstration of Manifest ERP.",
-    submitLabel: "Request demo on WhatsApp",
+      "You've explored the showcase. Tell us a little about your business and which modules you need — from ETA tracking to billing and statements of account.",
+    intro: "I explored the Manifest ERP showcase and would like software like it built for my business.",
+    submitLabel: "Send on WhatsApp",
     companyRequired: true,
     messageRequired: false,
-    messageLabel: "Anything we should prepare? (optional)",
-    messagePlaceholder: "e.g. We clear around 40 import files a month through Port Qasim and want to see job files, vouchers and billing.",
+    messageLabel: "Anything else we should know? (optional)",
+    messagePlaceholder: "e.g. We clear around 40 import files a month through Port Qasim and need job files, vouchers and billing.",
     showInterests: true,
     showSubject: false,
   },
@@ -59,7 +59,7 @@ export const INQUIRY_TYPES: Record<InquiryType, InquiryDefinition> = {
     type: "general",
     label: "General inquiry",
     title: "Ask us anything",
-    description: "Questions about Manifest ERP, onboarding or how it could fit your business.",
+    description: "Questions about Manifest ERP or how software like it could fit your business.",
     intro: "I have a general inquiry about Manifest ERP.",
     submitLabel: "Send on WhatsApp",
     companyRequired: false,
@@ -71,8 +71,8 @@ export const INQUIRY_TYPES: Record<InquiryType, InquiryDefinition> = {
   },
   product: {
     type: "product",
-    label: "Product question",
-    title: "Questions about a specific capability",
+    label: "Question about a screen",
+    title: "Questions about a module or screen",
     description: "Ask how a module works — customs stages, documents, vouchers, invoices, banks, reports or team permissions.",
     intro: "I have a product question about Manifest ERP.",
     submitLabel: "Ask on WhatsApp",
@@ -99,7 +99,17 @@ export const INQUIRY_TYPES: Record<InquiryType, InquiryDefinition> = {
   },
 };
 
-export const INQUIRY_ORDER: InquiryType[] = ["demo", "general", "product", "partnership"];
+export const INQUIRY_ORDER: InquiryType[] = ["build", "general", "product", "partnership"];
+
+/** Older links used `?inquiry=demo`; they now open the "Get software like this" form. */
+const LEGACY_INQUIRY_TYPES: Readonly<Record<string, InquiryType>> = { demo: "build" };
+
+/** Reads an `?inquiry=` value. Unknown or missing values open the "Get software like this" form. */
+export function parseInquiryType(value: string | null | undefined): InquiryType {
+  if (!value) return "build";
+  if ((INQUIRY_ORDER as string[]).includes(value)) return value as InquiryType;
+  return LEGACY_INQUIRY_TYPES[value] ?? "build";
+}
 
 export const INTEREST_OPTIONS = [
   "ETA sheet & job files",
@@ -114,7 +124,7 @@ export const INTEREST_OPTIONS = [
   "Multi-company setup",
 ] as const;
 
-export const SUBJECT_OPTIONS = ["General question", "Onboarding & setup", "Data & security", "Pricing & plans", "Something else"] as const;
+export const SUBJECT_OPTIONS = ["General question", "Modules & screens", "Data & security", "Cost & timeline", "Something else"] as const;
 
 export const ROLE_OPTIONS = ["Owner / Director", "Operations", "Accounts & finance", "IT / Systems", "Other"] as const;
 

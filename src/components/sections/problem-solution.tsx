@@ -36,7 +36,7 @@ export function ProblemSolution() {
         <Reveal as="li" delay={0.12} className="flex flex-col justify-center rounded-2xl border border-dashed border-line-strong p-6">
           <p className="text-h3">Framed as industry patterns</p>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            These are common workflow problems in clearing and forwarding — not claims about any particular business. A demo is the best way to see which apply to yours.
+            These are common workflow problems in clearing and forwarding — not claims about any particular business. Explore the modules and screens to see how each one is handled.
           </p>
         </Reveal>
       </ul>

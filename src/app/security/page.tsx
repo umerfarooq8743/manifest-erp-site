@@ -27,7 +27,7 @@ export default function SecurityPage() {
       <Architecture />
       <TechStack />
       <FaqSection />
-      <CtaBand title="Have security questions for your review?" description="We’re happy to walk your team through access control, data isolation and audit history during a demo." />
+      <CtaBand title="Have security questions?" description="Ask about access control, data isolation or audit history — or about getting software like this built with the same safeguards." />
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Security", path: "/security" }])} />
     </>
   );

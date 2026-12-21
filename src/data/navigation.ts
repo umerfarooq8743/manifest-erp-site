@@ -1,4 +1,5 @@
 import type { NavGroup, NavLink } from "@/types/content";
+import { showcaseNotice } from "./showcase-notice.ts";
 
 export const mainNav: NavLink[] = [
   { label: "Product", href: "/features", description: "Capabilities and business benefits" },
@@ -7,11 +8,11 @@ export const mainNav: NavLink[] = [
   { label: "Workflow", href: "/workflow", description: "BL to job-file closure" },
   { label: "Security", href: "/security", description: "Isolation, access and architecture" },
   { label: "About", href: "/about", description: "Why Manifest ERP exists" },
-  { label: "Contact", href: "/contact", description: "Talk to the team" },
+  { label: "Contact", href: "/contact", description: "Get software like this built" },
 ];
 
-export const primaryCta: NavLink = { label: "Request a Demo", href: "/contact?inquiry=demo#inquiry" };
-export const secondaryCta: NavLink = { label: "Explore Platform", href: "/#product-tour" };
+export const primaryCta: NavLink = { label: showcaseNotice.cta.label, href: showcaseNotice.cta.href };
+export const secondaryCta: NavLink = { label: "Explore the screens", href: "/#product-tour" };
 
 export const footerNav: NavGroup[] = [
   {

@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Splash } from "@/components/layout/splash";
+import { ShowcaseNotice } from "@/components/layout/showcase-notice";
 import { authorMetadata } from "@/data/author";
 import { site } from "@/data/site";
 import { organizationJsonLd, softwareJsonLd, websiteJsonLd } from "@/lib/seo";
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="flex min-h-dvh flex-col">
             <SiteHeader />
             <main id="main" className="flex-1 focus:outline-none" tabIndex={-1}>
+              <ShowcaseNotice />
               {children}
             </main>
             <SiteFooter />

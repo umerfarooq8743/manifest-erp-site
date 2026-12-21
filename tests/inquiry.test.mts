@@ -11,12 +11,13 @@ import {
   isValidPhone,
   isValidWhatsAppNumber,
   normalizeWhatsAppNumber,
+  parseInquiryType,
   validateInquiry,
   type Inquiry,
 } from "../src/lib/inquiry.ts";
 
-const demo: Inquiry = {
-  type: "demo",
+const build: Inquiry = {
+  type: "build",
   name: "Sara Ahmed",
   company: "Example Clearing",
   email: "sara@example.com",
@@ -26,7 +27,7 @@ const demo: Inquiry = {
 };
 
 test("all four inquiry types are defined", () => {
-  assert.deepEqual(INQUIRY_ORDER, ["demo", "general", "product", "partnership"]);
+  assert.deepEqual(INQUIRY_ORDER, ["build", "general", "product", "partnership"]);
   for (const type of INQUIRY_ORDER) assert.equal(INQUIRY_TYPES[type].type, type);
 });
 
@@ -39,15 +40,15 @@ test("empty submissions are rejected with field errors", () => {
   }
 });
 
-test("a complete demo request is valid", () => {
-  assert.equal(hasErrors(validateInquiry(demo)), false);
+test("a complete build request is valid", () => {
+  assert.equal(hasErrors(validateInquiry(build)), false);
 });
 
 test("email and phone are validated only when provided", () => {
-  assert.ok(validateInquiry({ ...demo, email: "not-an-email" }).email);
-  assert.ok(validateInquiry({ ...demo, phone: "12" }).phone);
-  assert.ok(validateInquiry({ ...demo, phone: "call me" }).phone);
-  assert.equal(validateInquiry({ ...demo, email: "", phone: "" }).email, undefined);
+  assert.ok(validateInquiry({ ...build, email: "not-an-email" }).email);
+  assert.ok(validateInquiry({ ...build, phone: "12" }).phone);
+  assert.ok(validateInquiry({ ...build, phone: "call me" }).phone);
+  assert.equal(validateInquiry({ ...build, email: "", phone: "" }).email, undefined);
   assert.equal(isValidEmail("a@b.co"), true);
   assert.equal(isValidPhone("+92 (21) 3456-7890"), true);
 });
@@ -68,18 +69,18 @@ test("WhatsApp numbers are normalised and validated", () => {
 });
 
 test("no URL is produced when the number is not configured", () => {
-  assert.equal(createWhatsAppUrl("", demo), null);
-  assert.equal(createWhatsAppUrl(undefined, demo), null);
-  assert.equal(createWhatsAppUrl("not a number", demo), null);
+  assert.equal(createWhatsAppUrl("", build), null);
+  assert.equal(createWhatsAppUrl(undefined, build), null);
+  assert.equal(createWhatsAppUrl("not a number", build), null);
 });
 
 test("the WhatsApp URL is correctly encoded and round-trips", () => {
-  const url = createWhatsAppUrl("+92 300 1234567", { ...demo, message: "Need 2×40HC & billing? 50% done #1" });
+  const url = createWhatsAppUrl("+92 300 1234567", { ...build, message: "Need 2×40HC & billing? 50% done #1" });
   assert.ok(url);
   const parsed = new URL(url);
   assert.equal(parsed.origin + parsed.pathname, "https://wa.me/923001234567");
   const text = parsed.searchParams.get("text") ?? "";
-  assert.equal(text, buildInquiryMessage({ ...demo, message: "Need 2×40HC & billing? 50% done #1" }));
+  assert.equal(text, buildInquiryMessage({ ...build, message: "Need 2×40HC & billing? 50% done #1" }));
   assert.match(text, /^Hello Manifest ERP team,/);
   assert.match(text, /\*Name:\* Sara Ahmed/);
   assert.match(text, /\*Interested in:\* Customs workflow, Billing & SOA/);
@@ -102,7 +103,19 @@ test("user text is cleaned of control characters and capped", () => {
 });
 
 test("interests outside the allowed list are dropped", () => {
-  const text = buildInquiryMessage({ ...demo, interests: ["Billing & SOA", "<script>"] });
+  const text = buildInquiryMessage({ ...build, interests: ["Billing & SOA", "<script>"] });
   assert.match(text, /Interested in:\* Billing & SOA$/m);
   assert.doesNotMatch(text, /script/);
+});
+
+test("?inquiry= values open the right form, and old demo links still work", () => {
+  for (const type of INQUIRY_ORDER) assert.equal(parseInquiryType(type), type);
+  assert.equal(parseInquiryType("demo"), "build");
+  for (const value of [null, undefined, "", "Demo", "sales", "build "]) assert.equal(parseInquiryType(value), "build");
+});
+
+test("the build inquiry says the visitor explored the showcase", () => {
+  assert.match(INQUIRY_TYPES.build.intro, /showcase/);
+  assert.equal(INQUIRY_TYPES.build.label, "Get software like this");
+  assert.doesNotMatch(JSON.stringify(INQUIRY_TYPES), /demo|walk you through|pricing/i);
 });
