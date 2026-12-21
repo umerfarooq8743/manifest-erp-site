@@ -18,7 +18,7 @@ const env = (value: string | undefined, fallback = "") => (value ?? "").trim() |
 export const contact = {
   /** WhatsApp Business number in international format, digits only (no +, spaces or leading 00). */
   whatsappNumber: env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER, ""),
-  /** Sales / demo email address. */
+  /** Contact email address. */
   email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL, ""),
   /** Phone number exactly as it should be displayed. */
   phone: env(process.env.NEXT_PUBLIC_CONTACT_PHONE, ""),
@@ -53,7 +53,7 @@ export function configuredContactMethods(): ContactMethod[] {
       value: `+${contact.whatsappNumber}`,
       href: `https://wa.me/${contact.whatsappNumber}`,
       icon: "message-circle",
-      hint: "Fastest way to reach the team",
+      hint: "Fastest way to get in touch",
       external: true,
     });
   }
@@ -75,7 +75,7 @@ export function configuredContactMethods(): ContactMethod[] {
       value: contact.phone,
       href: telHref(),
       icon: "phone",
-      hint: contact.businessHours || "Speak to the team directly",
+      hint: contact.businessHours || "Speak directly",
       external: false,
     });
   }

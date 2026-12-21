@@ -4,6 +4,8 @@
 
 The marketing and product-showcase website for **Manifest ERP**, the multi-company ERP for customs-clearing agents and freight forwarders. It is a separate project from the ERP itself: a fully static Next.js site with no database, no backend and no CMS. All content lives in typed data files, and inquiry forms hand off to WhatsApp.
 
+> **This site is a showcase.** It exists to give visitors a clear idea of the software: every module, page and screen is open to explore, and no sign-up or login is ever asked for. Visitors who want software like it are sent to the contact page (“Get software like this”). The wording lives in `src/data/showcase-notice.ts`.
+
 Product content is taken from the ERP's own documentation (`DOCUMENTATION.md` / `AUDIT_REPORT.md`) and source code (roles, customs stages, report catalogue). Nothing is invented: no customers, testimonials, statistics, prices or certifications.
 
 ---

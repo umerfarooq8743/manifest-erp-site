@@ -1,5 +1,6 @@
 import { hero } from "@/data/marketing";
 import { primaryCta, secondaryCta } from "@/data/navigation";
+import { showcaseNotice } from "@/data/showcase-notice";
 import { workflowSteps } from "@/data/workflows";
 import { ProductMockup } from "@/components/mockups/product-mockup";
 import { ButtonLink } from "@/components/ui/button";
@@ -65,13 +66,18 @@ export function Hero() {
             {hero.subheadline}
           </p>
           <div className="animate-fade-up hero-intro mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center" style={delay(220)}>
-            <ButtonLink href={primaryCta.href} size="lg" icon="arrow-right">
-              {primaryCta.label}
-            </ButtonLink>
-            <ButtonLink href={secondaryCta.href} size="lg" variant="secondary">
+            {/* Exploring comes first: this site is a showcase of the software. */}
+            <ButtonLink href={secondaryCta.href} size="lg" icon="arrow-right">
               {secondaryCta.label}
             </ButtonLink>
+            <ButtonLink href={primaryCta.href} size="lg" variant="secondary">
+              {primaryCta.label}
+            </ButtonLink>
           </div>
+          <p className="animate-fade-up hero-intro mt-4 inline-flex items-center gap-1.5 text-xs text-muted" style={delay(260)}>
+            <Icon name="eye" className="size-3.5" />
+            {showcaseNotice.hero}
+          </p>
           <ul className="animate-fade-up hero-intro mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted" style={delay(300)}>
             {hero.points.map((point) => (
               <li key={point} className="inline-flex items-center gap-2">

@@ -99,7 +99,7 @@ export default function ModulesPage() {
         </section>
       ))}
 
-      <CtaBand title="Want to see a module in action?" description="We’ll walk you through the modules that matter most to your team, using your own workflow as the example." />
+      <CtaBand title="Want these modules for your business?" description="Every screen on this page is here to explore. If you want software like this built around your own workflow, get in touch." />
       <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Modules", path: "/modules" }])} />
     </>
   );

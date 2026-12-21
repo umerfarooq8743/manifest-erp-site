@@ -7,6 +7,11 @@ export const faqs: Faq[] = [
       "Manifest ERP is a multi-company ERP for customs-clearing agents and freight forwarders. It manages the shipment lifecycle — from the moment a bill of lading arrives to the day the job file is billed, paid and closed — with every activity linked to one job-file number.",
   },
   {
+    question: "Is this website the software itself? Do I need to log in?",
+    answer:
+      "No login is needed. This website is a showcase of Manifest ERP, there to give you a clear idea of the software: every module, page and screen here is open to explore, filled with illustrative data. If you want software like this for your business, get in touch through the contact page.",
+  },
+  {
     question: "Who is Manifest ERP designed for?",
     answer:
       "Customs clearing and forwarding houses, primarily in Pakistan (Karachi Port, Port Qasim and dry ports). It suits teams where operations, accounts and transport staff all work on the same shipments.",
@@ -72,8 +77,8 @@ export const faqs: Faq[] = [
       "Each company can choose any ISO currency and IANA time zone and define its own tax codes. The product was built around Pakistani clearing practice, so confirm any country-specific compliance needs with us and your accountant before relying on them.",
   },
   {
-    question: "How can a business request a product demonstration?",
+    question: "How do I get software like this for my business?",
     answer:
-      "Use the Request a Demo form on the contact page. It prepares a WhatsApp message with your details, which you review and send — the team will follow up to arrange a walkthrough.",
+      "Use the “Get software like this” form on the contact page. It prepares a WhatsApp message with your details, which you review and send, and you’ll get a reply to talk through what you need.",
   },
 ];

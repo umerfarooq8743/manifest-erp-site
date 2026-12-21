@@ -2,13 +2,11 @@
 
 import { useId, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { INQUIRY_ORDER, INQUIRY_TYPES, type InquiryType } from "@/lib/inquiry";
+import { INQUIRY_ORDER, INQUIRY_TYPES, parseInquiryType, type InquiryType } from "@/lib/inquiry";
 import { cn } from "@/lib/utils";
 import { InquiryForm } from "./inquiry-form";
 
-const isInquiryType = (value: string | null): value is InquiryType => value !== null && (INQUIRY_ORDER as string[]).includes(value);
-
-export function ContactHub({ initialType = "demo" }: { initialType?: InquiryType }) {
+export function ContactHub({ initialType = "build" }: { initialType?: InquiryType }) {
   const [type, setType] = useState<InquiryType>(initialType);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const baseId = useId();
@@ -64,10 +62,10 @@ export function ContactHub({ initialType = "demo" }: { initialType?: InquiryType
   );
 }
 
-/** Reads ?inquiry=demo|general|product|partnership to preselect the form. */
+/** Reads ?inquiry=build|general|product|partnership (or the older "demo") to preselect the form. */
 export function ContactHubFromParams() {
   const params = useSearchParams();
   const requested = params.get("inquiry");
-  const initial = isInquiryType(requested) ? requested : "demo";
+  const initial = parseInquiryType(requested);
   return <ContactHub key={initial} initialType={initial} />;
 }

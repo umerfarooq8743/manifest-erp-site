@@ -24,7 +24,7 @@ export default function NotFound() {
             Back to home
           </ButtonLink>
           <ButtonLink href="/contact" variant="secondary">
-            Contact the team
+            Get in touch
           </ButtonLink>
         </div>
         <ul className="mt-12 flex flex-wrap justify-center gap-2">

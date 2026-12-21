@@ -198,7 +198,7 @@ export function InquiryForm({ type }: { type: InquiryType }) {
           />
           <FieldError id={id("phone-error")} message={errors.phone} />
         </div>
-        {(type === "demo" || type === "partnership") && (
+        {(type === "build" || type === "partnership") && (
           <div className="sm:col-span-2">
             <Label htmlFor={id("role")} optional>
               Your role
@@ -244,7 +244,7 @@ export function InquiryForm({ type }: { type: InquiryType }) {
       {def.showInterests && (
         <fieldset>
           <legend className="mb-2 text-sm font-medium text-ink">
-            {type === "demo" ? "What would you like to see?" : "Which area is this about?"} <span className="font-normal text-muted">(optional)</span>
+            {type === "build" ? "Which modules do you need?" : "Which area is this about?"} <span className="font-normal text-muted">(optional)</span>
           </legend>
           <div className="flex flex-wrap gap-2">
             {INTEREST_OPTIONS.map((interest) => {

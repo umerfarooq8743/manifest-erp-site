@@ -26,7 +26,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          The demo, inquiry and partnership forms are checked in your browser and then open WhatsApp with a pre-filled message. This website has no database and does not store, log or transmit what you type into the forms.
+          The contact forms are checked in your browser and then open WhatsApp with a pre-filled message. This website has no database and does not store, log or transmit what you type into the forms.
         </p>
         <p>
           Your message is only sent if you choose to send it in WhatsApp. From that point it is handled by WhatsApp under its own terms and privacy policy, and by the {site.name} team to respond to your inquiry.

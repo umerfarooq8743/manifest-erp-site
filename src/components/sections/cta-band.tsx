@@ -5,8 +5,8 @@ import { LogoMark } from "@/components/ui/logo";
 import { Reveal } from "@/components/ui/reveal";
 
 export function CtaBand({
-  title = "See your workflow in Manifest ERP.",
-  description = "Book a walkthrough built around how your team clears and forwards today — from ETA tracking to billing and statements of account.",
+  title = "Want software like this for your business?",
+  description = "This site is a showcase — explore every module and screen above. If you want a system like Manifest ERP built for how your business works, get in touch.",
 }: {
   title?: string;
   description?: string;
@@ -27,7 +27,7 @@ export function CtaBand({
               {primaryCta.label}
             </ButtonLink>
             <ButtonLink href="/contact?inquiry=product#inquiry" size="lg" variant="secondary">
-              Ask a product question
+              Ask about a screen
             </ButtonLink>
           </div>
           <p className="mt-6 text-sm text-muted">{site.tagline}</p>

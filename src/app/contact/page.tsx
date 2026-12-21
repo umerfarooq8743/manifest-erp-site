@@ -9,16 +9,16 @@ import { FaqSection } from "@/components/sections/faq-section";
 import { ContactHub, ContactHubFromParams } from "@/components/forms/contact-hub";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact & Request a Demo",
+  title: "Contact — get software like this",
   description:
-    "Request a Manifest ERP demo or ask a question. Send your inquiry through WhatsApp — the team will follow up to arrange a walkthrough of job files, customs workflow, billing and reports.",
+    "This site is a showcase of Manifest ERP. Want software like it for your business, or have a question about a module or screen? Send your inquiry through WhatsApp.",
   path: "/contact",
 });
 
 const STEPS = [
   { title: "Send your inquiry", text: "Fill in the form. It opens WhatsApp with your message ready to review and send." },
-  { title: "We get in touch", text: "The team replies to understand your operation and agree a time." },
-  { title: "See your workflow", text: "A walkthrough focused on the modules that matter to your business." },
+  { title: "We talk it through", text: "You get a reply to understand your operation and what the software needs to do." },
+  { title: "Your software, built", text: "A system like Manifest ERP, shaped around the modules your business needs." },
 ];
 
 export default function ContactPage() {
@@ -29,14 +29,14 @@ export default function ContactPage() {
         crumb="Contact"
         eyebrow="Contact"
         title="Let’s talk about your clearing desk."
-        description="Request a demo, ask a product question or start a partnership conversation. Every form opens WhatsApp with your details filled in — nothing is stored on this website."
+        description="This site is a showcase of the software. Ask for something like it to be built for your business, ask about a module or screen, or start a partnership conversation. Every form opens WhatsApp with your details filled in — nothing is stored on this website."
       />
 
       <section id="inquiry" aria-label="Contact options and inquiry form" className="scroll-mt-20 py-16 sm:py-20">
         <div className="container-page grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-14">
           <div className="space-y-8">
             <div>
-              <h2 className="text-xl font-semibold tracking-tight text-ink">Reach the team</h2>
+              <h2 className="text-xl font-semibold tracking-tight text-ink">Get in touch</h2>
               {methods.length > 0 ? (
                 <ul className="mt-5 space-y-3">
                   {methods.map((m) => (
